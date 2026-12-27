@@ -24,4 +24,12 @@
 ```sh
 node test.cjs
 ```
-5ゲート完走、壁の衝突とW方向回避、球断面を検証します。ブラウザでの端末別実機確認は別途必要です。
+5ゲート完走、壁の衝突とW方向回避、球断面を検証します。
+
+任意のブラウザ検証（Playwright は開発時のみ）:
+```sh
+npm install --no-save playwright
+npx playwright install chromium
+node browser-test.cjs
+```
+Chromiumで390×844・1366×768・320×568を確認済み。390幅のタッチ長押しと1366幅のキーボード入力、W移動、影表示切替、リセット、横溢れとJavaScriptエラーを検証。実際のAndroid端末では未確認です。
