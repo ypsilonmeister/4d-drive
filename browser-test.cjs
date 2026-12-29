@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox']});for(const viewport of [{width:390,height:844},{width:1366,height:768},{width:320,height:568}]){
-const page=await browser.newPage({viewport,hasTouch:viewport.width<700,isMobile:viewport.width<700});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('file://'+process.cwd()+'/index.html');await page.waitForTimeout(250);assert.equal(await page.locator('#goalTitle').textContent(),'離陸ゲート');const initial=await page.evaluate(()=>({width:document.documentElement.scrollWidth, canvas:document.querySelector('canvas').getBoundingClientRect().toJSON(),pos:state.p.slice()}));assert(initial.width<=viewport.width+1,JSON.stringify(initial));assert(initial.canvas.height>=240);
+const page=await browser.newPage({viewport,hasTouch:viewport.width<700,isMobile:viewport.width<700});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('file://'+process.cwd()+'/index.html');await page.waitForTimeout(250);await page.locator('[data-course=original]').click();assert.equal(await page.locator('#goalTitle').textContent(),'離陸ゲート');const initial=await page.evaluate(()=>({width:document.documentElement.scrollWidth, canvas:document.querySelector('canvas').getBoundingClientRect().toJSON(),pos:state.p.slice()}));assert(initial.width<=viewport.width+1,JSON.stringify(initial));assert(initial.canvas.height>=240);
 
 const saved=await page.evaluate(()=>({camera:{...camera},p:state.p.slice(),gate:state.gate,project:project([2,1,3])}));
 const canvas=page.locator('#view'),bounds=await canvas.boundingBox(),mx=bounds.x+bounds.width*.55,my=bounds.y+bounds.height*.58;
